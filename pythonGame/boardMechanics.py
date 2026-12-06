@@ -1,7 +1,39 @@
+import random
+
 height = 20
 width = 40
 
+def enemyPos():
+    
+    enemiesPos = []
+
+    while len(enemiesPos) < 10:
+        x = random.randint(1,width-2)
+        y = random.randint(1,height-2)
+
+        if(x,y) not in enemiesPos:
+            enemiesPos.append((x,y))
+
+    return enemiesPos
+
+def structPos(enemiesPos):
+    
+    struct = []
+    
+    while len(struct) < 5:
+        x = random.randint(1,width-2)
+        y = random.randint(1,height-2)
+
+        if((x,y) not in struct) or ((x,y) not in enemiesPos):
+            struct.append((x,y))
+
+    return struct
+            
+
 def tabloidInitializer():
+
+    enemiesPos = enemyPos()
+    struct = structPos(enemiesPos)
 
     tabloidM = []
   
@@ -17,6 +49,15 @@ def tabloidInitializer():
                 tabloidM[i][j] = '|'
             else:
                 tabloidM[i][j] = ' '
+
+    for x, y in enemiesPos:
+        tabloidM[y][x] = '👻'
+        tabloidM[y][x+1] = ''
+
+    for x, y in struct:
+            tabloidM[y][x] = '🏠'
+            if(tabloidM[y][x+1] != '👻'):
+                tabloidM[y][x+1] = ''
 
     for i in tabloidM:
         for j in i:
