@@ -1,0 +1,3 @@
+import boardMechanics
+
+boardMechanics.tabloidInitializer()
