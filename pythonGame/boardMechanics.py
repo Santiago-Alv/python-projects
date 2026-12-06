@@ -11,7 +11,7 @@ def enemyPos():
         x = random.randint(1,width-2)
         y = random.randint(1,height-2)
 
-        if(x,y) not in enemiesPos:
+        if((x,y) not in enemiesPos) or ((x,y) != (1,1)):
             enemiesPos.append((x,y))
 
     return enemiesPos
@@ -24,7 +24,7 @@ def structPos(enemiesPos):
         x = random.randint(1,width-2)
         y = random.randint(1,height-2)
 
-        if((x,y) not in struct) or ((x,y) not in enemiesPos):
+        if((x,y) not in struct) or ((x,y) not in enemiesPos or ((x,y) == (1,1))):
             struct.append((x,y))
 
     return struct
@@ -63,3 +63,5 @@ def tabloidInitializer():
         for j in i:
             print(j, end="") 
         print()
+
+    return
