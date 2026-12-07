@@ -4,29 +4,25 @@ height = 20
 width = 40
 
 tabloidM = []
+enemiesPos = []
+struct = []
 
 def enemyPos():
-    
-    enemiesPos = []
-
     while len(enemiesPos) < 10:
-        x = random.randint(1,width-3)
-        y = random.randint(1,height-2)
+        y = random.randint(1,width-3)
+        x = random.randint(1,height-2)
 
-        if((x,y) not in enemiesPos) or ((x,y) != (1,1)):
+        if((x,y) not in enemiesPos) and ((x,y) != (1,1)):
             enemiesPos.append((x,y))
 
     return enemiesPos
 
-def structPos(enemiesPos):
-    
-    struct = []
-    
+def structPos(enemiesPos): 
     while len(struct) < 5:
-        x = random.randint(1,width-3)
-        y = random.randint(1,height-2)
+        y = random.randint(1,width-3)
+        x = random.randint(1,height-2)
 
-        if((x,y) not in struct) or ((x,y) not in enemiesPos or ((x,y) == (1,1))):
+        if(((x,y) not in struct) and ((x,y) not in enemiesPos) and ((x,y) != (1,1))):
             struct.append((x,y))
 
     return struct
@@ -53,13 +49,13 @@ def tabloidInitializer(posJugador):
                 tabloidM[i][j] = ' '
 
     for x, y in enemiesPos:
-        tabloidM[y][x] = '👻'
-        tabloidM[y][x+1] = ''
+        tabloidM[x][y] = '👻'
+        tabloidM[x][y+1] = ''
 
     for x, y in struct:
-            tabloidM[y][x] = '🏠'
-            if(tabloidM[y][x+1] != '👻'):
-                tabloidM[y][x+1] = ''
+            tabloidM[x][y] = '🏠'
+            if(tabloidM[x][y+1] != '👻'):
+                tabloidM[x][y+1] = ''
 
     tabloidM[posJugador[0]][posJugador[1]] = '🙍'
 
@@ -82,9 +78,18 @@ def actTablero(newPos, posJugador):
     if(tabloidM[newPos[0]][newPos[1]+1] != '👻') and (tabloidM[newPos[0]][newPos[1]+1] != '🏠') :
                 if(newPos[1] > posJugador[1]):
                     tabloidM[newPos[0]][newPos[1]+1] = ''
+
+                if newPos[1] < posJugador[1]:
+                    tabloidM[posJugador[0]][posJugador[1]+1] = ' '
+                    tabloidM[newPos[0]][newPos[1]+1] = ''
+                
                 if(newPos[0] > posJugador[0]):
                      tabloidM[newPos[0]-1][newPos[1]+1] = ' '
                      tabloidM[newPos[0]][newPos[1]+1] = ''
+
+                if newPos[0] < posJugador[0]:
+                    tabloidM[newPos[0]+1][newPos[1]+1] = ' '
+                    tabloidM[newPos[0]][newPos[1]+1] = ''
                      
 
     for i in tabloidM:
