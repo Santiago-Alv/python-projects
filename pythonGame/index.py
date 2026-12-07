@@ -10,4 +10,4 @@ while True:
 
     posJugador = boardMechanics.actTablero(playerMechanics.movJugador(posJugador), posJugador)
 
-    
+    playerMechanics.verifyCollision(posJugador)
