@@ -3,12 +3,14 @@ import random
 height = 20
 width = 40
 
+tabloidM = []
+
 def enemyPos():
     
     enemiesPos = []
 
     while len(enemiesPos) < 10:
-        x = random.randint(1,width-2)
+        x = random.randint(1,width-3)
         y = random.randint(1,height-2)
 
         if((x,y) not in enemiesPos) or ((x,y) != (1,1)):
@@ -21,7 +23,7 @@ def structPos(enemiesPos):
     struct = []
     
     while len(struct) < 5:
-        x = random.randint(1,width-2)
+        x = random.randint(1,width-3)
         y = random.randint(1,height-2)
 
         if((x,y) not in struct) or ((x,y) not in enemiesPos or ((x,y) == (1,1))):
@@ -30,12 +32,12 @@ def structPos(enemiesPos):
     return struct
             
 
-def tabloidInitializer():
+def tabloidInitializer(posJugador):
 
     enemiesPos = enemyPos()
     struct = structPos(enemiesPos)
 
-    tabloidM = []
+    
   
     for i in range(height):
         fila = []
@@ -59,9 +61,16 @@ def tabloidInitializer():
             if(tabloidM[y][x+1] != '👻'):
                 tabloidM[y][x+1] = ''
 
+    tabloidM[posJugador[0]][posJugador[1]] = '🙍'
+
+    if(tabloidM[posJugador[0]][posJugador[1]+1] != '👻') and (tabloidM[posJugador[0]][posJugador[1]+1] != '🏠') :
+            tabloidM[posJugador[0]][posJugador[1]+1] = ''
+
     for i in tabloidM:
         for j in i:
             print(j, end="") 
         print()
 
     return
+
+#def actTablero(posJugador):

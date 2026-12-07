@@ -1,3 +1,7 @@
 import boardMechanics
 
-boardMechanics.tabloidInitializer()
+import playerMechanics
+
+posJugador = (1,1)
+
+boardMechanics.tabloidInitializer(posJugador)
