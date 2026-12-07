@@ -73,4 +73,25 @@ def tabloidInitializer(posJugador):
 
     return
 
-#def actTablero(posJugador):
+def actTablero(newPos, posJugador):
+
+    tabloidM[posJugador[0]][posJugador[1]] = ' '
+    tabloidM[newPos[0]][newPos[1]] = '🙍'
+
+
+    if(tabloidM[newPos[0]][newPos[1]+1] != '👻') and (tabloidM[newPos[0]][newPos[1]+1] != '🏠') :
+                if(newPos[1] > posJugador[1]):
+                    tabloidM[newPos[0]][newPos[1]+1] = ''
+                if(newPos[0] > posJugador[0]):
+                     tabloidM[newPos[0]-1][newPos[1]+1] = ' '
+                     tabloidM[newPos[0]][newPos[1]+1] = ''
+                     
+
+    for i in tabloidM:
+            for j in i:
+                print(j, end="") 
+            print()
+
+    posJugador = newPos
+
+    return posJugador
