@@ -1,4 +1,6 @@
-from boardMechanics import tabloidM
+from boardMechanics import tabloidM,enemiesPos,struct
+
+import logicQuestions
 
 possibleMovements = {
     "ARRIBA":1,
@@ -43,5 +45,10 @@ def movJugador(posJugador):
         return newPos
 
 
-        
+def verifyCollision(posJugador):
+
+    if((posJugador in enemiesPos) or (posJugador in struct)):
+        print("Collision")
+        logicQuestions.enviarPreguntas()
+    
 
