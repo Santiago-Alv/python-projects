@@ -29,7 +29,14 @@ def structPos(enemiesPos):
             struct.append((x,y)) #AGREGA LA POSICION DE LA ESTRUCTURA
 
     return struct #RETORNA LA LISTA DE ESTRUCTURAS
-            
+
+def printTab():
+    for i in tabloidM:
+        for j in i:
+            print(j, end="") #IMPRIME CADA CELDA SIN SALTO DE LINEA
+        print() #SALTO DE LINEA AL TERMINAR LA FILA
+    return
+
 #FUNCION INICIALIZADORA DEL TABLERO
 def tabloidInitializer(posJugador):
 
@@ -70,10 +77,7 @@ def tabloidInitializer(posJugador):
             tabloidM[posJugador[0]][posJugador[1]+1] = '' #AJUSTE DE ANCHO POR DOBLE ESPACIO DEL EMOJI
 
     #IMPRESION DEL TABLERO INICIAL
-    for i in tabloidM:
-        for j in i:
-            print(j, end="") #IMPRIME CADA CELDA SIN SALTO DE LINEA
-        print() #SALTO DE LINEA AL TERMINAR LA FILA
+    printTab()
 
     return
 
@@ -83,7 +87,12 @@ def actTablero(newPos, posJugador):
     #ACTUALIZAR POSICION DEL JUGADOR EN MATRIZ
     tabloidM[posJugador[0]][posJugador[1]] = ' ' #LIMPIA LA POSICION ANTERIOR DEL JUGADOR
     tabloidM[newPos[0]][newPos[1]] = '🙍' #COLOCA AL JUGADOR EN LA NUEVA POSICION
+    if(newPos[1]+1 == width or newPos[0]+1 == height):
+            printTab()
 
+            posJugador = newPos #ACTUALIZA LA VARIABLE DE POSICION DEL JUGADOR
+
+            return posJugador 
     #AJUSTE DE ESPACIOS DEL EMOJI SEGUN DIRECCION DE MOVIMIENTO
     if(tabloidM[newPos[0]][newPos[1]+1] != '👻') and (tabloidM[newPos[0]][newPos[1]+1] != '🏠') : #VERIFICA QUE NO SOBREESCRIBA ENEMIGOS O ESTRUCTURAS
                 #HACIA LA DERECHA
@@ -106,10 +115,7 @@ def actTablero(newPos, posJugador):
                     tabloidM[newPos[0]][newPos[1]+1] = '' #AJUSTA EL NUEVO ESPACIO ADYACENTE
                      
     #REIMPRESION DEL TABLERO ACTUALIZADO
-    for i in tabloidM:
-            for j in i:
-                print(j, end="") #IMPRIME CADA CELDA SIN SALTO DE LINEA
-            print() #SALTO DE LINEA AL TERMINAR LA FILA
+    printTab()
 
     posJugador = newPos #ACTUALIZA LA VARIABLE DE POSICION DEL JUGADOR
 

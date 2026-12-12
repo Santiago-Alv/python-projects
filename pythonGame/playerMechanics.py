@@ -1,11 +1,12 @@
 from boardMechanics import tabloidM,enemiesPos,struct
 
-import logicQuestions
+import boardMechanics
+
 
 possibleMovements = {
     "ARRIBA":1,
-    "DERECHA":2,
-    "IZQUIERDA":3,
+    "IZQUIERDA":2,
+    "DERECHA":3,
     "ABAJO":4
 }
 
@@ -23,22 +24,24 @@ def movJugador(posJugador):
 
         if(selectMove == 1 and (tabloidM[posJugador[0]-1][posJugador[1]] != '|')): 
             newPos = (posJugador[0]-1,posJugador[1])
-            print(newPos)
+            #print(newPos)
         
         if(selectMove == 2 and (tabloidM[posJugador[0]][posJugador[1]-1] != '|')): 
             newPos = (posJugador[0],posJugador[1]-1)
-            print(newPos)
+           # print(newPos)
 
-        if(selectMove == 3 and (tabloidM[posJugador[0]][posJugador[1]+1] != '|')): 
-            newPos = (posJugador[0],posJugador[1]+1)
-            print(newPos)
+        if(posJugador[1]+ 1 != 40):    
+            if(selectMove == 3 and (tabloidM[posJugador[0]][posJugador[1]+1] != '|')) : 
+                newPos = (posJugador[0],posJugador[1]+1)
+                #print(newPos)
 
         if(selectMove == 4 and (tabloidM[posJugador[0]+1][posJugador[1]] != '|')): 
             newPos = (posJugador[0]+1,posJugador[1])
-            print(newPos)
+            #print(newPos)
 
         if(newPos == 0):
             print("MOVIMIENTO INVALIDO")
+            boardMechanics.printTab()
             continue
 
 
@@ -48,7 +51,7 @@ def movJugador(posJugador):
 def verifyCollision(posJugador):
 
     if((posJugador in enemiesPos) or (posJugador in struct)):
-        print("Collision")
-        logicQuestions.enviarPreguntas()
+        return True
     
+    return False
 
