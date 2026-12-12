@@ -103,5 +103,5 @@ def lanzar_pregunta(acertijos):
         del acertijos[acertijo]
         return True
 
-    del acertijos[acertijo]
+    
     return False
